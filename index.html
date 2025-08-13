@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#00d9ff" />
+    <title>Jim John — Futuristic AI</title>
+    <link rel="preload" href="./styles.css" as="style" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="theme-neo">
+    <header class="nav">
+      <div class="brand">
+        <img class="logo" src="./assets/logo.svg" width="36" height="36" alt="Jim John logo" />
+        <span class="brand-name">Jim John</span>
+        <span class="beta-pill" aria-label="AI">AI</span>
+      </div>
+      <div class="controls">
+        <button id="settingsBtn" class="icon-btn" title="Settings" aria-label="Settings">⚙️</button>
+        <button id="themeToggle" class="icon-btn" title="Toggle theme" aria-label="Toggle theme">🌗</button>
+        <button id="soundToggle" class="icon-btn" title="Toggle voice" aria-label="Toggle voice">🔊</button>
+        <a class="ghost" href="#chat">Open Chat</a>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="hero">
+        <h1 class="glitch" data-text="JIM JOHN">JIM JOHN</h1>
+        <p class="tagline">Your hyper‑modern cognitive interface.</p>
+        <div class="cta">
+          <a href="#chat" class="btn primary">Start Conversing</a>
+        </div>
+      </section>
+
+      <section class="chat" id="chat" aria-label="Chat with Jim John">
+        <div id="chatWindow" class="chat-window" role="log" aria-live="polite"></div>
+      </section>
+
+      <div class="input-container">
+        <form id="chatForm" class="composer" autocomplete="off">
+          <input id="userInput" name="message" type="text" inputmode="text" placeholder="Message Jim John..." aria-label="Message input" />
+          <div class="composer-actions">
+            <button type="button" id="micBtn" class="icon-btn" title="Speak" aria-label="Speak">🎙️</button>
+            <button type="submit" class="send">Send</button>
+          </div>
+        </form>
+      </div>
+    </main>
+
+    <dialog id="settingsDialog">
+      <form method="dialog" id="settingsForm">
+        <h3>AI Settings</h3>
+        <label for="apiProvider">Provider</label>
+        <select id="apiProvider" name="apiProvider">
+          <option value="openai">OpenAI</option>
+          <option value="openrouter">OpenRouter</option>
+        </select>
+        <label for="apiKey">API Key</label>
+        <input id="apiKey" type="password" placeholder="sk-..." autocomplete="off" />
+        <label for="model">Model</label>
+        <input id="model" type="text" placeholder="gpt-4o-mini" />
+        <menu>
+          <button value="cancel">Cancel</button>
+          <button id="saveSettings" value="default">Save</button>
+        </menu>
+      </form>
+    </dialog>
+
+    <footer class="footer">
+      <span>© <span id="year"></span> Jim John AI</span>
+      <span class="sep">•</span>
+      <a href="#" rel="nofollow">Privacy</a>
+      <span class="sep">•</span>
+      <a href="#" rel="nofollow">Terms</a>
+    </footer>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
+
